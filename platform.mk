@@ -78,13 +78,11 @@ AUDIO_FEATURE_ENABLED_DYNAMIC_LOG := true
 # Display
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 
+# Fingerprint TZ app: the full file path, with the extension
+$(call soong_config_set,sony_fingerprint,tz_firmware_path,/odm/firmware/egisap.mbn)
+
 # CAMERA
 TARGET_USES_QTI_CAMERA := true
-
-# TEMP: Disable Fingerprint HAL until support for this platform
-# lands in HAL. Fixes incredible CPU usage:
-# https://github.com/sonyxperiadev/bug_tracker/issues/860
-TARGET_DEVICE_NO_FPC := true
 
 # Lights HAL: Backlight
 TARGET_USES_SDE := true
