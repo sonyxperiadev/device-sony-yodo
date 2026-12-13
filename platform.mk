@@ -84,9 +84,6 @@ $(call soong_config_set,sony_fingerprint,tz_firmware_path,/odm/firmware/egisap.m
 # CAMERA
 TARGET_USES_QTI_CAMERA := true
 
-# Lights HAL: Backlight
-TARGET_USES_SDE := true
-
 # Platform has been launched on Android 13 (API level 33)
 PRODUCT_SHIPPING_API_LEVEL := 33
 
