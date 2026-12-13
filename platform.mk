@@ -75,6 +75,9 @@ $(call soong_config_set_bool,nfc,board_secure_peripheral_framework,true)
 # Audioreach
 AUDIO_FEATURE_ENABLED_DYNAMIC_LOG := true
 
+# Audio Cirrus calibration and speaker protection
+$(call soong_config_set,pal,cirrus_cal,true)
+
 # Display
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 
