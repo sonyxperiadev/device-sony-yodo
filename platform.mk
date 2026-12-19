@@ -90,6 +90,12 @@ TARGET_USES_QTI_CAMERA := true
 # Platform has been launched on Android 13 (API level 33)
 PRODUCT_SHIPPING_API_LEVEL := 33
 
+# Init
+PRODUCT_COPY_FILES += \
+    $(SONY_ROOT)/vendor/etc/init/init.yodo.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.yodo.rc \
+    $(SONY_ROOT)/vendor/etc/init/init.yodo.pwr.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.yodo.pwr.rc \
+    $(SONY_ROOT)/vendor/etc/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
+
 # Device Specific Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
@@ -111,6 +117,10 @@ PRODUCT_COPY_FILES += \
 # Display
 PRODUCT_COPY_FILES += \
     $(SONY_ROOT)/vendor/etc/display/DPU9__.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display/DPU9__.xml
+
+# EVA Facedetection
+PRODUCT_COPY_FILES += \
+    $(SONY_ROOT)/vendor/etc/eva/facedetection/model3.dat:$(TARGET_COPY_OUT_VENDOR)/etc/eva/facedetection/model3.dat
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -166,16 +176,14 @@ PRODUCT_PACKAGES += \
     FrameworkOverlayYodo \
     SettingsOverlayYodo
 
-# Platform specific init
+# fstab
 PRODUCT_PACKAGES += \
-    init.yodo \
-    init.yodo.pwr \
-    ueventd
+    fstab.yodo \
+    fstab.yodo.vendor_ramdisk
 
 # Camera
 PRODUCT_PACKAGES += \
-    vendor.qti.camera.provider-service_64.rc \
-    model3.dat
+    vendor.qti.camera.provider-service_64.rc
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.crypto.dm_default_key.options_format.version=2 \
