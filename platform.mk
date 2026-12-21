@@ -168,7 +168,6 @@ PRODUCT_PACKAGES += \
 
 # Platform specific init
 PRODUCT_PACKAGES += \
-    tad.rc \
     init.yodo \
     init.yodo.pwr \
     ueventd
